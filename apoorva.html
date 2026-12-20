@@ -46,14 +46,19 @@
              font: italic 22px var(--serif); }
   .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
-  .list { list-style: none; padding: 0; margin: 0 0 60px; display: grid; gap: 10px; }
-  .list button { width: 100%; text-align: left; background: var(--paper); border: 1px solid var(--line);
-                 border-radius: 10px; padding: 16px 20px; cursor: pointer; font: inherit; color: inherit;
-                 display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .list button:hover { border-color: var(--accent); }
-  .list .who { font: 500 22px/1.2 var(--serif); }
-  .list .rel { color: var(--muted); font-size: 15px; }
-  .list .meta { color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .list { list-style: none; padding: 0; margin: 0 0 60px; display: grid; gap: 14px; }
+  .card { width: 100%; text-align: left; background: var(--paper); border: 1px solid var(--line);
+          border-radius: 12px; padding: 18px 20px; cursor: pointer; font: inherit; color: inherit; display: block;
+          transition: border-color .15s, box-shadow .15s; }
+  .card:hover, .card:focus-visible { border-color: var(--accent); box-shadow: 0 4px 18px rgba(60, 40, 20, .08); outline: none; }
+  .card .who { font: 500 23px/1.25 var(--serif); }
+  .card .who .rel { color: var(--muted); font: 400 16px var(--sans); }
+  .card .preview { margin: 8px 0 0; color: #4a433c; font-size: 16px; line-height: 1.55;
+                   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
+  .mini { display: flex; gap: 6px; margin-top: 12px; }
+  .mini img, .mini .extra { width: 64px; height: 64px; border-radius: 6px; object-fit: cover; background: var(--line); flex: none; }
+  .mini .extra { display: flex; align-items: center; justify-content: center; color: var(--muted); font-weight: 600; font-size: 15px; }
+  .card .more { display: inline-block; margin-top: 12px; color: var(--accent); font-weight: 600; font-size: 15px; }
   .empty, .status { color: var(--muted); text-align: center; font-style: italic; }
 
   .back { background: none; border: 0; color: var(--accent); font: 600 16px var(--sans); cursor: pointer;
@@ -209,8 +214,8 @@ async function loadEntries() {
   route();
 }
 
-function photoSrc(e, p) {
-  return e.source === 'drive' ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(p) + '&sz=w' + MAX_EDGE : p;
+function photoSrc(e, p, size) {
+  return e.source === 'drive' ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(p) + '&sz=w' + (size || MAX_EDGE) : p;
 }
 
 async function driveFallback(img, fileId) {
@@ -232,13 +237,34 @@ function renderList() {
   entries.forEach((e) => {
     const li = document.createElement('li');
     const b = document.createElement('button');
-    const left = document.createElement('span');
-    const who = document.createElement('div'); who.className = 'who'; who.textContent = e.name;
-    const rel = document.createElement('div'); rel.className = 'rel'; rel.textContent = e.relation;
-    left.append(who, rel);
-    const meta = document.createElement('span'); meta.className = 'meta';
-    meta.textContent = e.photos && e.photos.length ? e.photos.length + (e.photos.length === 1 ? ' photo' : ' photos') : '';
-    b.append(left, meta);
+    b.className = 'card';
+    b.setAttribute('aria-label', 'Read the tribute from ' + e.name);
+    const who = document.createElement('div'); who.className = 'who';
+    who.append(document.createTextNode(e.name + ' '));
+    const rel = document.createElement('span'); rel.className = 'rel'; rel.textContent = '(' + e.relation + ')';
+    who.append(rel);
+    const pv = document.createElement('p'); pv.className = 'preview'; pv.textContent = e.message;
+    b.append(who, pv);
+    const photos = e.photos || [];
+    if (photos.length) {
+      const mini = document.createElement('div'); mini.className = 'mini';
+      const shown = photos.length > 4 ? 3 : photos.length;
+      photos.slice(0, shown).forEach((p) => {
+        const img = document.createElement('img');
+        img.loading = 'lazy'; img.alt = '';
+        img.src = photoSrc(e, p, 200);
+        if (e.source === 'drive') img.onerror = () => driveFallback(img, p);
+        mini.append(img);
+      });
+      if (photos.length > shown) {
+        const x = document.createElement('div'); x.className = 'extra'; x.textContent = '+' + (photos.length - shown);
+        mini.append(x);
+      }
+      b.append(mini);
+    }
+    const more = document.createElement('span'); more.className = 'more';
+    more.textContent = photos.length ? 'Read tribute and see photos \u2192' : 'Read full tribute \u2192';
+    b.append(more);
     b.onclick = () => { location.hash = 't/' + e.id; };
     li.append(b);
     ul.append(li);
