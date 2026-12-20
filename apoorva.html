@@ -35,17 +35,24 @@
   header.hero { text-align: center; padding: 48px 0 32px; }
   .portrait { width: min(380px, 82vw); border-radius: 4px; box-shadow: 0 10px 40px rgba(40, 30, 20, .18); display: block; margin: 0 auto; }
   h1 { font: 500 clamp(32px, 6vw, 46px)/1.15 var(--serif); margin: 32px 0 24px; letter-spacing: .01em; }
+  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
   .btn { display: inline-block; background: var(--accent); color: #fff; border: 0; border-radius: 999px;
          padding: 14px 30px; font: 600 17px var(--sans); cursor: pointer; text-decoration: none; }
   .btn:hover { background: var(--accent-dark); }
   .btn:disabled { opacity: .6; cursor: default; }
   .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .btn.ghost:hover { background: rgba(122, 92, 62, .08); }
+
+  .share-menu { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+  .share-menu a, .share-menu button { font: 600 15px var(--sans); color: var(--accent); background: var(--paper);
+          border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; cursor: pointer; text-decoration: none; }
+  .copied { color: var(--muted); font-size: 14px; text-align: center; margin-top: 6px; }
 
   .divider { display: flex; align-items: center; gap: 16px; color: var(--muted); margin: 40px 0 20px;
              font: italic 22px var(--serif); }
   .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
-  .list { list-style: none; padding: 0; margin: 0 0 60px; display: grid; gap: 8px; }
+  .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
   .card { width: 100%; text-align: left; background: var(--paper); border: 1px solid var(--line);
           border-radius: 10px; padding: 12px 16px; cursor: pointer; font: inherit; color: inherit;
           display: flex; align-items: center; gap: 12px; transition: border-color .15s, box-shadow .15s; }
@@ -53,32 +60,43 @@
   .card .who { flex: 1; min-width: 0; font: 500 21px/1.3 var(--serif); }
   .card .who .rel { color: var(--muted); font: 400 15px var(--sans); }
   .card .more { flex: none; color: var(--accent); font-weight: 600; font-size: 15px; white-space: nowrap; }
-  .empty, .status { color: var(--muted); text-align: center; font-style: italic; }
+  .list-end { text-align: center; margin: 28px 0 60px; }
+  .list-end p { color: var(--muted); margin: 0 0 14px; font: italic 20px var(--serif); }
+  .status { color: var(--muted); text-align: center; font-style: italic; }
 
   .back { background: none; border: 0; color: var(--accent); font: 600 16px var(--sans); cursor: pointer;
           padding: 24px 0 8px; }
   article.tribute { background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
-                    padding: 28px 24px; margin: 8px 0 60px; }
+                    padding: 28px 24px; margin: 8px 0 16px; }
   article.tribute h2 { font: 500 32px/1.2 var(--serif); margin: 0; }
   article.tribute .rel { color: var(--muted); margin: 4px 0 20px; }
   article.tribute .msg { white-space: pre-wrap; font-size: 19px; }
   .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 24px; }
   .photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; cursor: zoom-in;
                 background: var(--line); display: block; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 60px; }
+  .pager button { flex: 1; max-width: 48%; background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+                  padding: 12px 14px; cursor: pointer; font: inherit; color: inherit; text-align: left; }
+  .pager button:hover { border-color: var(--accent); }
+  .pager .next { text-align: right; margin-left: auto; }
+  .pager small { display: block; color: var(--accent); font-weight: 600; font-size: 14px; }
+  .pager span { display: block; font: 500 18px/1.3 var(--serif); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-  .lightbox { position: fixed; inset: 0; background: rgba(15, 12, 10, .92); display: flex;
-              align-items: center; justify-content: center; z-index: 10; padding: 20px; }
-  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 4px; }
+  .lightbox { position: fixed; inset: 0; background: rgba(15, 12, 10, .94); display: flex;
+              align-items: center; justify-content: center; z-index: 10; padding: 20px; touch-action: pan-y; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 4px; user-select: none; -webkit-user-drag: none; }
   .lightbox .x { position: absolute; top: 12px; right: 16px; color: #fff; background: none; border: 0;
-                 font-size: 36px; cursor: pointer; line-height: 1; }
-  .lightbox .nav { position: absolute; top: 50%; transform: translateY(-50%); color: #fff; background: rgba(0,0,0,.3);
+                 font-size: 40px; cursor: pointer; line-height: 1; }
+  .lightbox .nav { position: absolute; top: 50%; transform: translateY(-50%); color: #fff; background: rgba(0,0,0,.35);
                    border: 0; font-size: 34px; width: 48px; height: 64px; cursor: pointer; border-radius: 6px; }
   .lightbox .prev { left: 10px; } .lightbox .next { right: 10px; }
+  .lightbox .count { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: #ddd; font-size: 15px; }
 
   form.share { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 28px 24px; margin: 8px 0 60px; }
-  form.share h2 { font: 500 32px/1.2 var(--serif); margin: 0 0 6px; }
-  form.share p.hint { color: var(--muted); margin: 0 0 20px; font-size: 16px; }
-  label { display: block; font-weight: 600; margin: 18px 0 6px; font-size: 16px; }
+  form.share h2, .thanks h2 { font: 500 32px/1.2 var(--serif); margin: 0 0 6px; }
+  form.share p.hint { color: var(--muted); margin: 0 0 8px; font-size: 16px; }
+  .draft-note { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+  label { display: block; font-weight: 600; margin: 20px 0 6px; font-size: 16px; }
   label small { font-weight: 400; color: var(--muted); }
   input[type=text], textarea { width: 100%; font: inherit; padding: 12px 14px; border: 1px solid var(--line);
                                border-radius: 8px; background: #fff; color: var(--ink); }
@@ -89,15 +107,18 @@
   .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 12px; }
   .thumbs figure { margin: 0; position: relative; }
   .thumbs img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; display: block; }
-  .thumbs button { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%;
-                   border: 0; background: rgba(0,0,0,.6); color: #fff; cursor: pointer; font-size: 16px; line-height: 1; }
-  .form-actions { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .thumbs button { position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border-radius: 50%;
+                   border: 0; background: rgba(0,0,0,.6); color: #fff; cursor: pointer; font-size: 17px; line-height: 1; }
+  .form-actions { margin-top: 28px; }
+  .progress { margin-top: 16px; }
+  .progress .bar { height: 10px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .progress .fill { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  .progress p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
   .error { color: #a3352b; margin-top: 12px; }
-  .thanks { text-align: center; padding: 20px 0; }
-  .thanks h2 { font: 500 32px var(--serif); margin: 0 0 8px; }
+  .thanks { text-align: center; padding: 28px 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; margin: 8px 0 60px; }
 
   footer { text-align: center; color: var(--muted); font-size: 14px; padding: 0 0 40px; }
-  footer .om { font: italic 20px var(--serif); color: var(--ink); margin-bottom: 6px; }
+  footer .om { font: italic 20px var(--serif); color: var(--ink); }
 </style>
 </head>
 <body>
@@ -105,15 +126,28 @@
 <header class="hero wrap">
   <img class="portrait" src="apoorva-photo.jpg" alt="Dr. Apoorva Safai, 24 February 1991 to 28 November 2026">
   <h1>Remembering Dr. Apoorva Safai</h1>
-  <a class="btn" href="#share">Share a memory</a>
+  <div class="actions">
+    <a class="btn" href="#share">Share a memory</a>
+    <button class="btn ghost" id="share-page" type="button">Share this page</button>
+  </div>
+  <div class="share-menu" id="share-menu" hidden>
+    <a id="share-wa" target="_blank" rel="noopener">WhatsApp</a>
+    <a id="share-email">Email</a>
+    <button type="button" id="share-copy">Copy link</button>
+  </div>
+  <div class="copied" id="copied" hidden>Link copied</div>
 </header>
 
 <main class="wrap">
 
   <section id="home-view">
-    <div class="divider">Tributes</div>
+    <div class="divider" id="list-title">Tributes</div>
     <p class="status" id="list-status">Loading tributes…</p>
     <ul class="list" id="list"></ul>
+    <div class="list-end">
+      <p id="list-end-text">Would you like to add your own memory of Apoorva?</p>
+      <a class="btn" href="#share">Share a memory</a>
+    </div>
   </section>
 
   <section id="entry-view" hidden>
@@ -124,6 +158,10 @@
       <div class="msg" id="e-msg"></div>
       <div class="photos" id="e-photos"></div>
     </article>
+    <nav class="pager" aria-label="Other tributes">
+      <button class="prev" id="e-prev" type="button"><small>&larr; Previous</small><span></span></button>
+      <button class="next" id="e-next" type="button"><small>Next &rarr;</small><span></span></button>
+    </nav>
   </section>
 
   <section id="share-view" hidden>
@@ -131,6 +169,7 @@
     <form class="share" id="share-form" novalidate>
       <h2>Share a memory</h2>
       <p class="hint">Your tribute will appear on this page after it has been reviewed by the family.</p>
+      <p class="draft-note" id="draft-note" hidden>We've restored the message you started earlier.</p>
 
       <label for="f-name">Your name</label>
       <input type="text" id="f-name" maxlength="100" autocomplete="name" required>
@@ -155,10 +194,13 @@
       <div class="error" id="f-error" role="alert"></div>
       <div class="form-actions">
         <button type="submit" class="btn" id="submit">Submit tribute</button>
-        <span class="status" id="f-progress"></span>
+      </div>
+      <div class="progress" id="progress" hidden>
+        <div class="bar"><div class="fill" id="progress-fill"></div></div>
+        <p id="progress-text"></p>
       </div>
     </form>
-    <div class="share thanks" id="thanks" hidden>
+    <div class="thanks" id="thanks" hidden>
       <h2>Thank you</h2>
       <p>Your tribute has been received. It will appear on this page once it has been reviewed.</p>
       <p><a href="#" data-home-link>Back to all tributes</a></p>
@@ -176,16 +218,19 @@
   <button class="nav prev" aria-label="Previous photo">&lsaquo;</button>
   <img id="lb-img" alt="">
   <button class="nav next" aria-label="Next photo">&rsaquo;</button>
+  <div class="count" id="lb-count"></div>
 </div>
 
 <script>
 /* Web app URL of the Google Apps Script backend (Deploy > Web app). */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycby6oZTRrGwHDEunReeXeP22JHQmbkg100xnY0SznlXm1HTNHOmEfjrX0ZlDtLN9oMZNIw/exec';
 
-/* Tributes copied from the original Padlet board. Photo paths are relative to this page. */
+/* Tributes added by hand (for example copied from elsewhere). Photo paths are relative to this page. */
 const STATIC_ENTRIES = [];
 
+const PAGE_URL = 'https://rajeshchitnis.github.io/apoorva.html';
 const MAX_PHOTOS = 10, MAX_EDGE = 1600, JPEG_QUALITY = 0.85;
+const DRAFT_KEY = 'apoorva-tribute-draft';
 const $ = (id) => document.getElementById(id);
 let entries = [];
 let chosen = [];   // { blob, url }
@@ -221,12 +266,15 @@ async function driveFallback(img, fileId) {
   } catch (err) { console.warn(err); }
 }
 
-/* ---------- views ---------- */
+/* ---------- list ---------- */
 function renderList() {
   const ul = $('list');
   ul.textContent = '';
-  $('list-status').textContent = entries.length ? '' : 'No tributes yet. Be the first to share a memory.';
-  $('list-status').hidden = !entries.length ? false : true;
+  $('list-title').textContent = entries.length ? 'Tributes (' + entries.length + ')' : 'Tributes';
+  $('list-status').textContent = 'No tributes yet. Be the first to share a memory.';
+  $('list-status').hidden = entries.length > 0;
+  $('list-end-text').textContent = entries.length ? 'Would you like to add your own memory of Apoorva?' : '';
+  $('list-end-text').hidden = !entries.length;
   entries.forEach((e) => {
     const li = document.createElement('li');
     const b = document.createElement('button');
@@ -236,33 +284,43 @@ function renderList() {
     who.append(document.createTextNode(e.name + ' '));
     const rel = document.createElement('span'); rel.className = 'rel'; rel.textContent = '(' + e.relation + ')';
     who.append(rel);
-    b.append(who);
     const more = document.createElement('span'); more.className = 'more'; more.textContent = 'Read \u2192';
-    b.append(more);
+    b.append(who, more);
     b.onclick = () => { location.hash = 't/' + e.id; };
     li.append(b);
     ul.append(li);
   });
 }
 
-function showEntry(e) {
+/* ---------- single tribute ---------- */
+function showEntry(idx) {
+  const e = entries[idx];
   $('e-name').textContent = e.name;
   $('e-rel').textContent = e.relation;
   $('e-msg').textContent = e.message;
   const box = $('e-photos');
   box.textContent = '';
-  const srcs = (e.photos || []).map((p) => photoSrc(e, p));
   (e.photos || []).forEach((p, i) => {
     const img = document.createElement('img');
     img.loading = 'lazy';
-    img.alt = 'Photo shared by ' + e.name;
-    img.src = srcs[i];
+    img.alt = 'Photo ' + (i + 1) + ' shared by ' + e.name;
+    img.src = photoSrc(e, p);
     if (e.source === 'drive') img.onerror = () => driveFallback(img, p);
     img.onclick = () => openLightbox(Array.from(box.querySelectorAll('img')).map((x) => x.src), i);
     box.append(img);
   });
+  setPager($('e-prev'), entries[idx - 1]);
+  setPager($('e-next'), entries[idx + 1]);
 }
 
+function setPager(btn, e) {
+  btn.style.visibility = e ? 'visible' : 'hidden';
+  if (!e) return;
+  btn.querySelector('span').textContent = e.name;
+  btn.onclick = () => { location.hash = 't/' + e.id; };
+}
+
+/* ---------- routing ---------- */
 function show(view) {
   ['home-view', 'entry-view', 'share-view'].forEach((v) => { $(v).hidden = v !== view; });
 }
@@ -270,11 +328,12 @@ function show(view) {
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h === 'share') {
+    $('share-form').hidden = false; $('thanks').hidden = true;
     show('share-view');
     $('share-view').scrollIntoView({ behavior: 'smooth' });
   } else if (h.startsWith('t/')) {
-    const e = entries.find((x) => x.id === h.slice(2));
-    if (e) { showEntry(e); show('entry-view'); $('entry-view').scrollIntoView({ behavior: 'smooth' }); }
+    const idx = entries.findIndex((x) => x.id === h.slice(2));
+    if (idx >= 0) { showEntry(idx); show('entry-view'); $('entry-view').scrollIntoView({ behavior: 'smooth' }); }
     else show('home-view');
   } else {
     show('home-view');
@@ -285,21 +344,76 @@ document.querySelectorAll('[data-home]').forEach((b) => b.onclick = () => { loca
 document.querySelectorAll('[data-home-link]').forEach((a) => a.onclick = (ev) => { ev.preventDefault(); location.hash = ''; });
 window.addEventListener('hashchange', route);
 
+/* ---------- share this page ---------- */
+const shareText = 'Remembering Dr. Apoorva Safai. Memories, messages and photos from family, friends and colleagues: ';
+$('share-wa').href = 'https://wa.me/?text=' + encodeURIComponent(shareText + PAGE_URL);
+$('share-email').href = 'mailto:?subject=' + encodeURIComponent('Remembering Dr. Apoorva Safai') +
+  '&body=' + encodeURIComponent(shareText + PAGE_URL);
+$('share-page').onclick = async () => {
+  if (navigator.share) {
+    try { await navigator.share({ title: 'Remembering Dr. Apoorva Safai', text: shareText, url: PAGE_URL }); return; }
+    catch (err) { if (err && err.name === 'AbortError') return; }
+  }
+  $('share-menu').hidden = !$('share-menu').hidden;
+};
+$('share-copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(PAGE_URL); }
+  catch (err) {
+    const t = document.createElement('textarea'); t.value = PAGE_URL; document.body.append(t); t.select();
+    try { document.execCommand('copy'); } catch (e2) {} t.remove();
+  }
+  $('copied').hidden = false; setTimeout(() => { $('copied').hidden = true; }, 2500);
+};
+
 /* ---------- lightbox ---------- */
-function openLightbox(srcs, i) { lb = { srcs, i }; $('lb-img').src = srcs[i]; $('lightbox').hidden = false; navVis(); }
-function navVis() { $('lightbox').querySelectorAll('.nav').forEach((n) => n.hidden = lb.srcs.length < 2); }
-function step(d) { lb.i = (lb.i + d + lb.srcs.length) % lb.srcs.length; $('lb-img').src = lb.srcs[lb.i]; }
-$('lightbox').onclick = (ev) => { if (ev.target.id === 'lightbox' || ev.target.classList.contains('x')) $('lightbox').hidden = true; };
+function openLightbox(srcs, i) { lb = { srcs, i }; showLb(); $('lightbox').hidden = false; }
+function showLb() {
+  $('lb-img').src = lb.srcs[lb.i];
+  const many = lb.srcs.length > 1;
+  $('lightbox').querySelectorAll('.nav').forEach((n) => n.hidden = !many);
+  $('lb-count').textContent = many ? (lb.i + 1) + ' / ' + lb.srcs.length : '';
+}
+function step(d) { if (lb.srcs.length < 2) return; lb.i = (lb.i + d + lb.srcs.length) % lb.srcs.length; showLb(); }
+function closeLb() { $('lightbox').hidden = true; }
+$('lightbox').onclick = (ev) => { if (ev.target.id === 'lightbox' || ev.target.classList.contains('x')) closeLb(); };
 $('lightbox').querySelector('.prev').onclick = (ev) => { ev.stopPropagation(); step(-1); };
 $('lightbox').querySelector('.next').onclick = (ev) => { ev.stopPropagation(); step(1); };
 document.addEventListener('keydown', (ev) => {
   if ($('lightbox').hidden) return;
-  if (ev.key === 'Escape') $('lightbox').hidden = true;
+  if (ev.key === 'Escape') closeLb();
   if (ev.key === 'ArrowLeft') step(-1);
   if (ev.key === 'ArrowRight') step(1);
 });
+let touchX = null, touchY = null;
+$('lightbox').addEventListener('touchstart', (ev) => { touchX = ev.touches[0].clientX; touchY = ev.touches[0].clientY; }, { passive: true });
+$('lightbox').addEventListener('touchend', (ev) => {
+  if (touchX === null) return;
+  const dx = ev.changedTouches[0].clientX - touchX, dy = ev.changedTouches[0].clientY - touchY;
+  touchX = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) closeLb();   // swipe down to close
+});
 
-/* ---------- form ---------- */
+/* ---------- draft saving ---------- */
+function saveDraft() {
+  try {
+    const d = { name: $('f-name').value, relation: $('f-rel').value, message: $('f-msg').value };
+    if (d.name || d.relation || d.message) localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+    else localStorage.removeItem(DRAFT_KEY);
+  } catch (err) { /* storage unavailable */ }
+}
+function restoreDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+    if (!d) return;
+    $('f-name').value = d.name || ''; $('f-rel').value = d.relation || ''; $('f-msg').value = d.message || '';
+    if (d.message) $('draft-note').hidden = false;
+  } catch (err) { /* ignore */ }
+}
+function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (err) {} }
+['f-name', 'f-rel', 'f-msg'].forEach((id) => $(id).addEventListener('input', saveDraft));
+
+/* ---------- photos in the form ---------- */
 $('pick').onclick = () => $('f-files').click();
 
 $('f-files').onchange = async (ev) => {
@@ -362,40 +476,67 @@ function toBase64(blob) {
   });
 }
 
+/* ---------- submit with progress ---------- */
+function setProgress(pct, text) {
+  $('progress').hidden = false;
+  $('progress-fill').style.width = pct + '%';
+  $('progress-text').textContent = text;
+}
+
+function send(body) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', BACKEND_URL);
+    xhr.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
+    xhr.upload.onprogress = (ev) => {
+      if (!ev.lengthComputable) return;
+      const pct = Math.round(ev.loaded / ev.total * 90);
+      setProgress(pct, chosen.length ? 'Uploading photos… ' + Math.round(ev.loaded / ev.total * 100) + '%' : 'Sending…');
+    };
+    xhr.upload.onload = () => setProgress(95, 'Almost done, saving your tribute…');
+    xhr.onload = () => {
+      try { resolve(JSON.parse(xhr.responseText)); } catch (err) { reject(err); }
+    };
+    xhr.onerror = () => reject(new Error('network'));
+    xhr.ontimeout = () => reject(new Error('timeout'));
+    xhr.timeout = 300000;
+    xhr.send(body);
+  });
+}
+
 $('share-form').onsubmit = async (ev) => {
   ev.preventDefault();
   const name = $('f-name').value.trim(), relation = $('f-rel').value.trim(), message = $('f-msg').value.trim();
-  if (!name || !relation || !message) { $('f-error').textContent = 'Please fill in your name, your relation to Apoorva and your message.'; return; }
-  if (!BACKEND_URL) { $('f-error').textContent = 'Submissions are not open yet. Please try again soon.'; return; }
+  if (!name || !relation || !message) {
+    $('f-error').textContent = 'Please fill in your name, your relation to Apoorva and your message.';
+    return;
+  }
   $('f-error').textContent = '';
   $('submit').disabled = true;
-  $('f-progress').textContent = chosen.length ? 'Uploading photos… this can take a minute.' : 'Sending…';
+  setProgress(2, chosen.length ? 'Preparing photos…' : 'Sending…');
   try {
     const photos = [];
     for (const c of chosen) photos.push({ mime: 'image/jpeg', data: await toBase64(c.blob) });
-    const r = await fetch(BACKEND_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ name, relation, message, photos, website: $('f-website').value })
-    });
-    const j = await r.json();
+    const j = await send(JSON.stringify({ name, relation, message, photos, website: $('f-website').value }));
     if (!j.ok) throw new Error(j.error || 'failed');
+    setProgress(100, 'Done');
+    clearDraft();
     $('share-form').hidden = true;
     $('thanks').hidden = false;
+    $('draft-note').hidden = true;
     chosen.forEach((c) => URL.revokeObjectURL(c.url)); chosen = []; renderThumbs();
     $('share-form').reset();
+    $('progress').hidden = true;
+    $('thanks').scrollIntoView({ behavior: 'smooth' });
   } catch (err) {
-    $('f-error').textContent = 'Sorry, your tribute could not be sent. Please check your connection and try again.';
+    $('progress').hidden = true;
+    $('f-error').textContent = 'Sorry, your tribute could not be sent. Please check your connection and try again. Your message has been kept.';
   } finally {
     $('submit').disabled = false;
-    $('f-progress').textContent = '';
   }
 };
 
-window.addEventListener('hashchange', () => {
-  if (location.hash === '#share') { $('share-form').hidden = false; $('thanks').hidden = true; }
-});
-
+restoreDraft();
 loadEntries();
 </script>
 </body>
