@@ -145,7 +145,7 @@
       <label for="f-msg">Your message</label>
       <textarea id="f-msg" maxlength="10000" required></textarea>
 
-      <label>Photos <small>(optional, up to 6)</small></label>
+      <label>Photos <small>(optional, up to 10)</small></label>
       <input type="file" id="f-files" accept="image/*" multiple hidden>
       <button type="button" class="btn ghost picker" id="pick">Add photos</button>
       <div class="thumbs" id="thumbs"></div>
@@ -185,7 +185,7 @@ const BACKEND_URL = 'https://script.google.com/macros/s/AKfycby6oZTRrGwHDEunReeX
 /* Tributes copied from the original Padlet board. Photo paths are relative to this page. */
 const STATIC_ENTRIES = [];
 
-const MAX_PHOTOS = 6, MAX_EDGE = 1600, JPEG_QUALITY = 0.85;
+const MAX_PHOTOS = 10, MAX_EDGE = 1600, JPEG_QUALITY = 0.85;
 const $ = (id) => document.getElementById(id);
 let entries = [];
 let chosen = [];   // { blob, url }
