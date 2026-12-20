@@ -483,25 +483,30 @@ function setProgress(pct, text) {
   $('progress-text').textContent = text;
 }
 
-function send(body) {
-  return new Promise((resolve, reject) => {
-    const xhr = new XMLHttpRequest();
-    xhr.open('POST', BACKEND_URL);
-    xhr.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
-    xhr.upload.onprogress = (ev) => {
-      if (!ev.lengthComputable) return;
-      const pct = Math.round(ev.loaded / ev.total * 90);
-      setProgress(pct, chosen.length ? 'Uploading photos… ' + Math.round(ev.loaded / ev.total * 100) + '%' : 'Sending…');
-    };
-    xhr.upload.onload = () => setProgress(95, 'Almost done, saving your tribute…');
-    xhr.onload = () => {
-      try { resolve(JSON.parse(xhr.responseText)); } catch (err) { reject(err); }
-    };
-    xhr.onerror = () => reject(new Error('network'));
-    xhr.ontimeout = () => reject(new Error('timeout'));
-    xhr.timeout = 300000;
-    xhr.send(body);
+/* Google Apps Script does not answer CORS preflight requests, so the upload cannot
+   report real progress (listening for upload progress triggers a preflight).
+   The bar instead advances on an estimate based on the upload size. */
+let progressTimer = null;
+function startEstimatedProgress(bytes) {
+  const expectedMs = 3000 + bytes / 150;          // ~150 KB/s mobile upload, plus server time
+  const t0 = Date.now();
+  clearInterval(progressTimer);
+  progressTimer = setInterval(() => {
+    const f = 1 - Math.exp(-(Date.now() - t0) / expectedMs * 2.2);   // eases toward 95%
+    setProgress(Math.min(95, 3 + f * 92), chosen.length
+      ? 'Uploading ' + chosen.length + (chosen.length === 1 ? ' photo' : ' photos') + '… please keep this page open.'
+      : 'Sending…');
+  }, 200);
+}
+function stopEstimatedProgress() { clearInterval(progressTimer); progressTimer = null; }
+
+async function send(body) {
+  const r = await fetch(BACKEND_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body
   });
+  return r.json();
 }
 
 $('share-form').onsubmit = async (ev) => {
@@ -517,7 +522,10 @@ $('share-form').onsubmit = async (ev) => {
   try {
     const photos = [];
     for (const c of chosen) photos.push({ mime: 'image/jpeg', data: await toBase64(c.blob) });
-    const j = await send(JSON.stringify({ name, relation, message, photos, website: $('f-website').value }));
+    const body = JSON.stringify({ name, relation, message, photos, website: $('f-website').value });
+    startEstimatedProgress(body.length);
+    const j = await send(body);
+    stopEstimatedProgress();
     if (!j.ok) throw new Error(j.error || 'failed');
     setProgress(100, 'Done');
     clearDraft();
@@ -529,6 +537,7 @@ $('share-form').onsubmit = async (ev) => {
     $('progress').hidden = true;
     $('thanks').scrollIntoView({ behavior: 'smooth' });
   } catch (err) {
+    stopEstimatedProgress();
     $('progress').hidden = true;
     $('f-error').textContent = 'Sorry, your tribute could not be sent. Please check your connection and try again. Your message has been kept.';
   } finally {
